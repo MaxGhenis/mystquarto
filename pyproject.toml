@@ -41,3 +41,7 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 88
+
+[tool.ruff.format]
+# Conversion tests compare fixture contents verbatim.
+exclude = ["tests/fixtures/**"]

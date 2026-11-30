@@ -2,9 +2,7 @@
 
 from __future__ import annotations
 
-
 import yaml
-
 
 # Fields that are MyST-only and should be removed when converting to Quarto
 _MYST_ONLY_FIELDS = {"math", "abbreviations"}

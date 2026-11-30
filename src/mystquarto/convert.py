@@ -91,9 +91,7 @@ def discover_files(directory: str, direction: Direction) -> list[str]:
             filepath = os.path.join(root, filename)
             _, ext = os.path.splitext(filename)
 
-            if ext in extensions:
-                files.append(filepath)
-            elif filename == config_name:
+            if ext in extensions or filename == config_name:
                 files.append(filepath)
 
     return sorted(files)
@@ -126,7 +124,7 @@ def convert_file(
     try:
         with open(input_path) as f:
             text = f.read()
-    except (OSError, IOError) as e:
+    except OSError as e:
         result.errors.append(f"Could not read {input_path}: {e}")
         return result
 
@@ -163,7 +161,7 @@ def convert_file(
         try:
             with open(output_path, "w") as f:
                 f.write(output_text)
-        except (OSError, IOError) as e:
+        except OSError as e:
             result.errors.append(f"Could not write {output_path}: {e}")
 
     return result
@@ -288,9 +286,14 @@ def convert_directory(
             results.append(md_result)
 
             # If in-place, remove original file (it has been renamed)
-            if in_place and not dry_run and not md_result.errors:
-                if md_path != out_path and os.path.exists(md_path):
-                    os.remove(md_path)
+            if (
+                in_place
+                and not dry_run
+                and not md_result.errors
+                and md_path != out_path
+                and os.path.exists(md_path)
+            ):
+                os.remove(md_path)
 
     # Copy non-markdown assets to output (bib, images, etc.)
     if not in_place and not dry_run and not config_only:
@@ -409,7 +412,16 @@ def _convert_config_file(
             out_path = convert_quarto_config(config_path, output_dir)
 
         result.output_path = out_path
-    except Exception as e:
+    except (
+        AttributeError,
+        LookupError,
+        OSError,
+        RecursionError,
+        TypeError,
+        ValueError,
+        yaml.YAMLError,
+    ) as e:
+        # Invalid YAML values can raise built-in errors during parsing or conversion.
         result.errors.append(f"Config conversion failed: {e}")
 
     return result

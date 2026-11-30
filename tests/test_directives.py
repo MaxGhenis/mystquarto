@@ -4,7 +4,6 @@ from mystquarto.transforms.myst_to_quarto import (
     convert_myst_to_quarto,
 )
 
-
 # ---------------------------------------------------------------------------
 # Scanner: fence detection
 # ---------------------------------------------------------------------------
