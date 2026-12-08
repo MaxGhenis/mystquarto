@@ -18,9 +18,7 @@ def _is_book_project(myst_config: dict) -> bool:
     if site.get("template") == "book-theme":
         return True
     project = myst_config.get("project", {})
-    if "toc" in project:
-        return True
-    return False
+    return "toc" in project
 
 
 def _toc_to_chapters(toc: list[dict]) -> list[str]:
@@ -38,8 +36,7 @@ def _toc_to_chapters(toc: list[dict]) -> list[str]:
         else:
             continue
         # Strip existing .md extension before adding .qmd
-        if name.endswith(".md"):
-            name = name[:-3]
+        name = name.removesuffix(".md")
         chapters.append(f"{name}.qmd")
     return chapters
 

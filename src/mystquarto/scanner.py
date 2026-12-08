@@ -5,7 +5,6 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-
 # Regex patterns for directive fence detection
 # Backtick open: ```{directive-name} optional-argument
 BACKTICK_OPEN_RE = re.compile(r"^(\s*)(`{3,})\{(\w[\w-]*)\}\s*(.*)$")
@@ -230,9 +229,7 @@ class Scanner:
         if len(stripped) < frame.fence_count:
             return False
         # Indent must be <= the opening fence indent
-        if indent > frame.indent:
-            return False
-        return True
+        return indent <= frame.indent
 
     def _strip_indent(self, line: str, indent: int) -> str:
         """Remove up to `indent` spaces from the beginning of a line."""

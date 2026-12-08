@@ -20,7 +20,6 @@ from mystquarto.frontmatter import (
     replace_frontmatter,
 )
 
-
 # =========================================================================
 # Config tests: myst.yml <-> _quarto.yml
 # =========================================================================

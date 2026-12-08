@@ -15,7 +15,6 @@ from mystquarto.convert import (
 )
 from mystquarto.warnings import WarningCollector
 
-
 # ============================================================================
 # Warning collector tests
 # ============================================================================
@@ -326,9 +325,8 @@ class TestConvertDirectory:
 
         # No .md files should exist in the output (except possibly config-related)
         for r in results:
-            if r.output_path and not r.skipped:
-                if r.output_path.endswith(".md"):
-                    pytest.fail(f"Found .md file in output: {r.output_path}")
+            if r.output_path and not r.skipped and r.output_path.endswith(".md"):
+                pytest.fail(f"Found .md file in output: {r.output_path}")
 
     def test_file_extension_renaming_quarto_to_myst(self, quarto_project, tmp_path):
         """Quarto .qmd files become .md in output."""
